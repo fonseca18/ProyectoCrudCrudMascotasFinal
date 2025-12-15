@@ -1,0 +1,79 @@
+<div class="contenedor">
+
+  <h2>Gestión de Mascotas</h2>
+
+  <form (ngSubmit)="guardarMascota()" #formMascota="ngForm">
+
+    <div class="campo">
+      <label>Nombre</label>
+      <input type="text" name="nombre" [(ngModel)]="mascota.nombre" required>
+      <small *ngIf="!mascota.nombre">El nombre es obligatorio</small>
+    </div>
+
+    <div class="campo">
+      <label>Tipo</label>
+      <input type="text" name="tipo" [(ngModel)]="mascota.tipo" required>
+      <small *ngIf="!mascota.tipo">El tipo es obligatorio</small>
+    </div>
+
+    <div class="campo">
+      <label>Edad</label>
+      <input type="number" name="edad" [(ngModel)]="mascota.edad" required>
+
+      <small *ngIf="mascota.edad < 1">
+        La edad mínima es 1 año
+      </small>
+
+      <small *ngIf="mascota.edad > 20">
+        La edad máxima es 20 años
+      </small>
+    </div>
+
+    <div class="campo">
+      <label>Raza</label>
+      <input type="text" name="raza" [(ngModel)]="mascota.raza">
+    </div>
+
+    <div class="campo">
+      <label>Propietario</label>
+      <input type="text" name="propietario" [(ngModel)]="mascota.propietario">
+    </div>
+
+    <button type="submit" [disabled]="mascota.edad < 1 || mascota.edad > 20">
+      {{ editando ? 'Actualizar' : 'Guardar' }}
+    </button>
+
+    <button type="button" *ngIf="editando" (click)="cancelarEdicion()">
+      Cancelar
+    </button>
+
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Tipo</th>
+          <th>Edad</th>
+          <th>Raza</th>
+          <th>Propietario</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let m of mascotas">
+        <td>{{ m.nombre }}</td>
+        <td>{{ m.tipo }}</td>
+          <td>{{ m.edad }}</td>
+          <td>{{ m.raza }}</td>
+          <td>{{ m.propietario }}</td>
+        <td>
+          <button (click)="editarMascota(m)">Editar</button>
+          <button (click)="eliminarMascota(m._id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

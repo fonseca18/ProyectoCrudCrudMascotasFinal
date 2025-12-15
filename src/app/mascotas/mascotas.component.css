@@ -1,0 +1,89 @@
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#4f46e5;
+  --danger:#ef4444;
+  --radius:10px;
+}
+
+.mc-container{
+  max-width:1100px;
+  margin:28px auto;
+  padding:20px;
+  background:linear-gradient(180deg, rgba(79,70,229,0.05), transparent 40%);
+  font-family: Inter, Roboto, system-ui, Arial;
+}
+
+.mc-header h1{
+  margin:0;
+  color:#111827;
+  font-size:1.6rem;
+}
+.mc-subtitle{color:var(--muted);margin-top:6px}
+
+.mc-hero{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mc-hero-actions{display:flex;gap:8px}
+.btn.ghost{background:transparent;border:1px dashed rgba(15,23,42,0.08);color:#111827;padding:8px 10px;display:inline-flex;gap:8px;align-items:center}
+.btn.accent{background:linear-gradient(90deg,#7c3aed,#06b6d4);color:white;display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:10px;box-shadow:0 8px 24px rgba(7,89,133,0.08);transform:translateY(0);transition:transform .18s ease,box-shadow .18s ease}
+.btn.accent:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(7,89,133,0.12)}
+
+.avatar{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#ff7a18,#af002d);display:inline-flex;align-items:center;justify-content:center;color:white;font-weight:700;margin-right:10px}
+.name-cell{display:flex;align-items:center}
+.name{font-weight:700}
+.muted{color:var(--muted);font-size:0.85rem}
+.badge{display:inline-block;background:linear-gradient(90deg,#f59e0b,#fb7185);color:white;padding:6px 8px;border-radius:999px;font-weight:700}
+
+.btn.soft{background:#f8fafc;border:1px solid #e6eefb;color:#0f172a}
+.btn.small{padding:6px 8px;border-radius:8px}
+.btn.danger{background:linear-gradient(90deg,#ef4444,#f97316);color:white;padding:6px 8px;border-radius:8px}
+
+.mc-table tbody tr{transition:transform .12s ease,box-shadow .12s ease}
+.mc-table tbody tr:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(15,23,42,0.06)}
+
+.mc-table thead th{position:sticky;top:0;z-index:2}
+
+.mc-table .actions{display:flex;gap:8px}
+
+
+.mc-main{display:flex;gap:20px;margin-top:18px;align-items:flex-start}
+
+.mc-form-card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 6px 24px rgba(15,23,42,0.06);flex:0 0 360px}
+.mc-form-card h2{margin:0 0 12px 0;color:#0f172a}
+
+.mc-form .mc-row{display:flex;gap:12px;margin-bottom:12px}
+.mc-field{flex:1;display:flex;flex-direction:column}
+.mc-field.full{flex:1 1 100%}
+.mc-field label{font-weight:600;margin-bottom:6px;color:#0f172a}
+.mc-field input{padding:10px;border:1px solid #e6e9ef;border-radius:8px;background:#fbfdff}
+.mc-field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(79,70,229,0.08)}
+.required{color:var(--danger);margin-left:6px;font-weight:700}
+.mc-error{color:var(--danger);font-size:0.85rem;margin-top:6px}
+
+.mc-actions{display:flex;gap:10px;margin-top:8px}
+.btn{padding:8px 12px;border-radius:8px;border:1px solid transparent;background:#f3f4f6;color:#111827;cursor:pointer}
+.btn.small{padding:6px 8px;font-size:0.9rem}
+.btn.primary{background:var(--accent);color:white}
+.btn.danger{background:var(--danger);color:white}
+
+.mc-table-card{flex:1;min-width:0}
+.mc-table-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mc-count{color:var(--muted);font-size:0.95rem}
+.mc-table-wrap{background:var(--card);border-radius:var(--radius);padding:12px;box-shadow:0 6px 18px rgba(15,23,42,0.04)}
+
+.mc-table{width:100%;border-collapse:collapse;font-size:0.95rem}
+.mc-table thead th{background:#f8fafc;text-align:left;padding:12px;border-bottom:1px solid #eef2f7;color:#111827}
+.mc-table tbody td{padding:12px;border-bottom:1px solid #f1f5f9;color:#334155}
+.mc-table tbody tr:hover{background:#fbfdff}
+.mc-table .actions{display:flex;gap:8px}
+.mc-table .empty{text-align:center;color:var(--muted);padding:18px}
+
+@media (max-width:900px){
+  .mc-main{flex-direction:column}
+  .mc-form-card{width:100%}
+}
+
+@media (max-width:520px){
+  .mc-form .mc-row{flex-direction:column}
+}
+
